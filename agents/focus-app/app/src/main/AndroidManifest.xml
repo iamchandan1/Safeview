@@ -13,6 +13,22 @@
             android:name="com.iamchandan1.safeview.focus.service.FocusForegroundService"
             android:exported="false" />
 
+        <service
+            android:name="com.iamchandan1.safeview.focus.blocker.BlockerAccessibilityService"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <activity android:name="com.iamchandan1.safeview.focus.blocker.BlockerActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Material3.DayNight.NoActionBar"/>
+
         <activity android:name="com.iamchandan1.safeview.focus.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
